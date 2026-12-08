@@ -3,6 +3,7 @@ import type { InvoiceData, InvoiceSettings } from '../types/invoice';
 import {
   LETTERHEAD_HEADER_IMAGE_PATH,
   WATERMARK_IMAGE_PATH,
+  withBaseUrl,
 } from '../constants/defaults';
 import {
   calculateInvoiceTotals,
@@ -301,7 +302,7 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({ invoice, setting
               <div className="my-2 flex h-[62px] items-center">
                 {settings.signatory.signatureDataUrl && (
                   <img
-                    src={settings.signatory.signatureDataUrl}
+                    src={withBaseUrl(settings.signatory.signatureDataUrl)}
                     alt={`${settings.signatory.name} Signature`}
                     className="max-h-[58px] max-w-[140px] object-contain"
                   />

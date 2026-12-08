@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { X, Upload, PenTool, RotateCcw, Trash2, Building2, Percent, UserCheck } from 'lucide-react';
 import type { BankAccount, InvoiceSettings } from '../types/invoice';
-import { DEFAULT_SETTINGS, DEFAULT_SIGNATURE_PATH } from '../constants/defaults';
+import { DEFAULT_SETTINGS, DEFAULT_SIGNATURE_PATH, withBaseUrl } from '../constants/defaults';
 import { SignaturePad } from './SignaturePad';
 
 interface SettingsModalProps {
@@ -186,7 +186,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   <div className="flex h-16 w-36 items-center justify-center rounded-md border border-slate-300 bg-white p-2">
                     {draft.signatory.signatureDataUrl ? (
                       <img
-                        src={draft.signatory.signatureDataUrl}
+                        src={withBaseUrl(draft.signatory.signatureDataUrl)}
                         alt="Authorizing signature"
                         className="max-h-full max-w-full object-contain"
                       />

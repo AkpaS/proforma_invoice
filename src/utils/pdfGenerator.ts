@@ -2,8 +2,11 @@ import { PDFDocument, rgb, type PDFFont, type PDFImage, type PDFPage } from 'pdf
 import fontkit from '@pdf-lib/fontkit';
 import type { InvoiceData, InvoiceSettings } from '../types/invoice';
 import {
+  BOLD_FONT_PATH,
   LETTERHEAD_HEADER_IMAGE_PATH,
+  REGULAR_FONT_PATH,
   WATERMARK_IMAGE_PATH,
+  withBaseUrl,
 } from '../constants/defaults';
 import {
   buildPdfFilename,
@@ -60,8 +63,8 @@ function decodeDataUrl(dataUrl: string): { bytes: Uint8Array; mime: 'image/png' 
 
 export async function loadBrowserPdfAssets(signatureDataUrl: string | null): Promise<PdfAssets> {
   const [regularFontBytes, boldFontBytes, letterheadHeaderPng, watermarkJpg] = await Promise.all([
-    fetchBytes('/assets/fonts/cour.ttf'),
-    fetchBytes('/assets/fonts/courbd.ttf'),
+    fetchBytes(REGULAR_FONT_PATH),
+    fetchBytes(BOLD_FONT_PATH),
     fetchBytes(LETTERHEAD_HEADER_IMAGE_PATH),
     fetchBytes(WATERMARK_IMAGE_PATH),
   ]);
@@ -78,9 +81,10 @@ export async function loadBrowserPdfAssets(signatureDataUrl: string | null): Pro
       }
     } else {
       try {
-        signatureBytes = await fetchBytes(signatureDataUrl);
-        signatureMime = signatureDataUrl.toLowerCase().endsWith('.jpg') ||
-          signatureDataUrl.toLowerCase().endsWith('.jpeg')
+        const resolvedUrl = withBaseUrl(signatureDataUrl);
+        signatureBytes = await fetchBytes(resolvedUrl);
+        signatureMime = resolvedUrl.toLowerCase().endsWith('.jpg') ||
+          resolvedUrl.toLowerCase().endsWith('.jpeg')
           ? 'image/jpeg'
           : 'image/png';
       } catch {

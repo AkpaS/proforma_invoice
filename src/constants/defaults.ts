@@ -23,10 +23,35 @@ export const TITLE_PRESETS = [
 
 export const UNIT_PRESETS = ['', 'L', 'pcs', 'kg', 'g', 'bags', 'cartons', 'packs', 'bottles', 'drums', 'boxes'];
 
-export const DEFAULT_SIGNATURE_PATH = '/assets/default-signature.png';
-export const LETTERHEAD_PDF_PATH = '/assets/letterhead-template.pdf';
-export const LETTERHEAD_HEADER_IMAGE_PATH = '/assets/letterhead-header.png';
-export const WATERMARK_IMAGE_PATH = '/assets/watermark.jpg';
+const BASE_URL =
+  typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.BASE_URL
+    ? import.meta.env.BASE_URL
+    : '/';
+
+export function withBaseUrl(assetPath: string): string {
+  if (!assetPath) return assetPath;
+  if (
+    assetPath.startsWith('data:') ||
+    assetPath.startsWith('http://') ||
+    assetPath.startsWith('https://') ||
+    assetPath.startsWith('blob:')
+  ) {
+    return assetPath;
+  }
+  const normalizedBase = BASE_URL.endsWith('/') ? BASE_URL : `${BASE_URL}/`;
+  if (assetPath.startsWith(normalizedBase)) {
+    return assetPath;
+  }
+  const stripped = assetPath.replace(/^\/+/, '');
+  return `${normalizedBase}${stripped}`;
+}
+
+export const DEFAULT_SIGNATURE_PATH = withBaseUrl('assets/default-signature.png');
+export const LETTERHEAD_PDF_PATH = withBaseUrl('assets/letterhead-template.pdf');
+export const LETTERHEAD_HEADER_IMAGE_PATH = withBaseUrl('assets/letterhead-header.png');
+export const WATERMARK_IMAGE_PATH = withBaseUrl('assets/watermark.jpg');
+export const REGULAR_FONT_PATH = withBaseUrl('assets/fonts/cour.ttf');
+export const BOLD_FONT_PATH = withBaseUrl('assets/fonts/courbd.ttf');
 
 export const DEFAULT_SETTINGS: InvoiceSettings = {
   defaultVatRate: 7.5,
